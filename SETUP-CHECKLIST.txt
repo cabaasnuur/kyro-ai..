@@ -1,0 +1,15 @@
+KYRO AI DEPLOYMENT CHECKLIST
+
+[ ] Create/use Supabase project
+[ ] Run supabase/schema.sql in SQL Editor
+[ ] Copy Supabase Project URL
+[ ] Copy Supabase publishable (or legacy anon) key
+[ ] Paste both into app.js
+[ ] Deploy Edge Function: supabase/functions/kyro-ai/index.ts
+[ ] Set OPENAI_API_KEY in Supabase Edge Function Secrets
+[ ] Optional: set OPENAI_MODEL
+[ ] Keep verify_jwt enabled
+[ ] Upload all project files/folders to GitHub repository root
+[ ] Commit changes
+[ ] Enable GitHub Pages from main / root
+[ ] Create account and test chat, analyzer, reply studio

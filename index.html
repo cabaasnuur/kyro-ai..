@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b14"><title>KYRO AI — Personal Social Intelligence</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head><body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">K</div><div><b>KYRO <i>AI</i></b><small>PERSONAL SOCIAL INTELLIGENCE</small></div></div>
+  <button class="newchat" id="newChat">＋ New conversation</button>
+  <div class="nav-label">YOUR WORKSPACE</div>
+  <button class="nav active" data-page="chat">◈ <span>AI Assistant</span></button>
+  <button class="nav" data-page="analyzer">⌕ <span>Message Analyzer</span></button>
+  <button class="nav" data-page="replies">✧ <span>Reply Studio</span></button>
+  <button class="nav" data-page="coach">↗ <span>Flirting Coach</span></button>
+  <button class="nav" data-page="memory">◷ <span>Personal Memory</span></button>
+  <div class="sidebottom"><div class="connection"><span class="dot"></span><span id="connectionText">Not connected</span></div><button class="nav" id="themeBtn">◐ <span>Appearance</span></button><button class="nav" id="logoutBtn">⇥ <span>Sign out</span></button></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div><small>YOUR PRIVATE CONVERSATION PARTNER</small><h1 id="pageTitle">AI Assistant</h1></div><div class="top-right"><select id="language"><option value="both">Somali + English</option><option value="so">Soomaali</option><option value="en">English</option></select><button class="avatar" id="accountBtn">A</button></div></header>
+<div id="authGate" class="authgate">
+ <div class="auth-card"><div class="brand-mark big">K</div><p class="eyebrow">WELCOME TO KYRO</p><h2>Build better connections.</h2><p class="muted">Sign in to keep your conversations private to your account.</p>
+ <div class="tabs"><button class="tab active" data-auth="login">Sign in</button><button class="tab" data-auth="signup">Create account</button></div>
+ <form id="authForm"><label>Email address</label><input id="authEmail" type="email" required autocomplete="email" placeholder="you@example.com"><label>Password</label><input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"><button class="primary wide" id="authSubmit">Sign in →</button></form><p id="authMessage" class="hint">Your account is managed securely by Supabase Auth.</p></div>
+</div>
+<div id="appContent" hidden>
+<section class="page show" id="chatPage">
+ <div class="hero"><div class="hero-icon">K</div><p class="eyebrow">COMMUNICATE WITH CONFIDENCE</p><h2>Better conversations.<br><em>Real connections.</em></h2><p class="muted">Think clearly, express yourself naturally, and respect the other person's boundaries.</p></div>
+ <div class="quick-grid"><button class="quick" data-prompt="Help me start a natural conversation."><b>✧ Conversation starter</b><small>Start naturally, without awkward lines</small></button><button class="quick" data-go="analyzer"><b>⌕ Analyze a message</b><small>Understand tone and context</small></button><button class="quick" data-go="replies"><b>↗ Find a reply</b><small>Draft a response in your voice</small></button></div>
+ <div class="panel chat-panel"><div class="panel-head"><div><b id="conversationTitle">New conversation</b><small>Private to your signed-in account</small></div><button class="ghost" id="clearConversation">Clear</button></div><div id="chatLog" class="chatlog"><div class="welcome">Hi! I'm KYRO. Tell me what's happening, and we'll work out a respectful, natural way to communicate.</div></div><form id="chatForm" class="composer"><textarea id="chatInput" rows="1" maxlength="5000" placeholder="Write your message..."></textarea><button aria-label="Send message">↑</button></form><p class="footnote">KYRO can make mistakes. Don't share passwords or highly sensitive personal information.</p></div>
+</section>
+<section class="page" id="analyzerPage"><div class="intro"><p class="eyebrow">MESSAGE INTELLIGENCE</p><h2>Read the context, not minds.</h2><p class="muted">Explore what a message communicates, what it may imply, and what remains uncertain.</p></div><div class="panel"><label>MESSAGE TO ANALYZE</label><textarea id="analyzeInput" class="large-input" maxlength="5000" placeholder="Paste a message here..."></textarea><div class="actions"><select id="analyzeLang"><option value="both">Somali + English</option><option value="so">Somali</option><option value="en">English</option></select><button class="primary" id="analyzeBtn">Analyze message →</button></div><div id="analysisOutput" class="output muted">Your analysis will appear here.</div></div></section>
+<section class="page" id="repliesPage"><div class="intro"><p class="eyebrow">REPLY STUDIO</p><h2>Find words that sound like you.</h2><p class="muted">Choose a tone. Edit every draft so it reflects what you genuinely mean.</p></div><div class="panel"><label>THE MESSAGE OR SITUATION</label><textarea id="replyInput" class="large-input" maxlength="5000" placeholder="What did they say? What do you want to communicate?"></textarea><div class="control-row"><div><label>TONE</label><select id="tone"><option value="natural">Natural</option><option value="playful">Playful</option><option value="warm">Warm</option><option value="confident">Confident</option><option value="direct">Direct</option><option value="apologetic">Apologetic</option></select></div><div><label>LANGUAGE</label><select id="replyLang"><option value="both">Somali + English</option><option value="so">Somali</option><option value="en">English</option></select></div></div><button class="primary" id="replyBtn">Generate reply drafts →</button><div id="replyOutput" class="drafts"></div></div></section>
+<section class="page" id="coachPage"><div class="intro"><p class="eyebrow">PRACTICE & GROW</p><h2>Social confidence is a skill.</h2><p class="muted">Practical habits for respectful, engaging conversations.</p></div><div class="lesson-grid">
+<article><span>01</span><h3>Start with context</h3><p>Use something real you share: a class, event, interest or detail they mentioned. Avoid copied pickup lines.</p></article>
+<article><span>02</span><h3>Show genuine curiosity</h3><p>Ask one open question, listen to the answer, and respond to what they actually said.</p></article>
+<article><span>03</span><h3>Keep humor kind</h3><p>Light teasing only works when both people enjoy it. Avoid insults, pressure or jokes about sensitive traits.</p></article>
+<article><span>04</span><h3>Notice reciprocity</h3><p>Look for mutual effort over time. A short reply alone does not prove interest or disinterest.</p></article>
+<article><span>05</span><h3>Respect boundaries</h3><p>If someone says no or asks for space, accept it without repeated messages, guilt or pressure.</p></article>
+<article><span>06</span><h3>Be yourself</h3><p>Confidence is not pretending. Be honest, communicate clearly and let compatibility develop naturally.</p></article></div></section>
+<section class="page" id="memoryPage"><div class="intro"><p class="eyebrow">YOUR DATA, YOUR CONTROL</p><h2>Personal settings & memory.</h2><p class="muted">Manage your preferences and saved conversations. You control what stays saved.</p></div><div class="panel settings-panel"><div class="setting"><div><b>Account</b><small id="accountEmail">Not signed in</small></div><span class="pill">Private</span></div><div class="setting"><div><b>Preferred language</b><small>Used for AI responses</small></div><select id="memoryLang"><option value="both">Somali + English</option><option value="so">Soomaali</option><option value="en">English</option></select></div><div class="setting"><div><b>Conversation memory</b><small>Messages are stored under your account.</small></div><span class="pill">Enabled</span></div><div class="setting"><div><b>Delete all conversations</b><small>This permanently deletes your saved chat history.</small></div><button class="danger" id="deleteAll">Delete history</button></div></div></section>
+</div>
+<footer>KYRO AI · Personal Social Intelligence · Be genuine. Be respectful.</footer>
+</main></div><div id="toast" class="toast"></div>
+</body></html>

@@ -1,0 +1,4 @@
+project_id = "kyro-ai"
+
+[functions.kyro-ai]
+verify_jwt = true
