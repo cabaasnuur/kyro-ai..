@@ -208,16 +208,17 @@ async function handleAuth(e) {
     return;
   }
 
-  const email = $("authEmail").value.trim();
+  const email = $("authEmail").value.trim().toLowerCase();
   const password = $("authPassword").value;
 
   $("authSubmit").disabled = true;
+  $("authMessage").textContent = "Signing in…";
 
   try {
     let result;
 
     if (authMode === "signup") {
-      result = await supabase.auth.signUp({ email, password });
+      result = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: window.location.href } });
     } else {
       result = await supabase.auth.signInWithPassword({ email, password });
     }
@@ -230,6 +231,8 @@ async function handleAuth(e) {
       return;
     }
 
+    if (!result.data.user) throw new Error("Login response did not include an account. Please try again.");
+    $("authMessage").textContent = "Login successful. Opening KYRO AI…";
     await initApp(result.data.user);
 
   } catch (err) {
